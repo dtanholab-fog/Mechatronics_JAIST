@@ -1,0 +1,2 @@
+- điểm mapping ở bên ngoài phần cứng không trùng vơi điểm hiển thị trên giao diện
+- đọc arduino bị trễ 

@@ -1,0 +1,48 @@
+robot:
+  name: "Mechatronics Course Group 1"
+  
+
+  dh_parameters:
+    - joint: joint_1
+      a: 0.0          # translation along x-axis
+      alpha: 1.5708   # rotation around x-axis (90 degrees in radians)
+      d: 0.088          # translation along z-axis
+      offset: 0.0     # Góc bù theta
+      
+    - joint: joint_2
+      a: 0.112
+      alpha: 0.0
+      d: 0.0
+      offset: 0.0
+      
+    - joint: joint_3
+      a: 0.08
+      alpha: 0.0
+      d: 0.0
+      offset: 0.0
+
+  # Mô tả hình học không gian (Translation & Rotation) 
+  # Giúp xác định vị trí Frame của Child Link so với Parent Link
+  geometry:
+    - joint_name: "Shoulder_Joint"
+      parent: "base_link"
+      child: "link_1"
+      # Dịch chuyển (x, y, z) tính bằng mét
+      origin_translation: [0.0, 0.0, 0.088]
+      # Xoay (Roll, Pitch, Yaw) tính bằng radian
+      origin_rotation: [0.0, 0.0, 0.0]
+      axis: [0, 0, 1] # Khớp xoay quanh trục Z
+
+    - joint_name: "Elbow_Joint"
+      parent: "link_1"
+      child: "link_2"
+      origin_translation: [0.112, 0.0, 0.0]
+      origin_rotation: [1.5708, 0.0, 0.0]
+      axis: [0, 0, 1]
+
+    - joint_name: "Wrist_Joint"
+      parent: "link_2"
+      child: "link_3"
+      origin_translation: [0.08, 0.0, 0.0]
+      origin_rotation: [0.0, 0.0, 0.0]
+      axis: [0, 0, 1]
